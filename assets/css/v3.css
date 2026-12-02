@@ -320,3 +320,34 @@ main .x-bento{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto
   .x-story > div > div > div:nth-child(2){width:calc(100% - 24px);margin-top:-64px}
   .x-story > div > div > div:nth-child(2) > div span:first-child{font-size:40px!important}
 }
+
+/* ---------- "Your first visit": agenda-style rows on a full-bleed rounded band ---------- */
+.x-steps > .x-panel > section{background:var(--x-navy-2)!important;border-radius:var(--x-r-xl)}
+.x-steps > .x-panel > section > div > div:nth-child(2){padding-top:0!important}
+.x-steps > .x-panel > section > div > div:nth-child(2) > div[aria-hidden]{display:none}
+.x-steps > .x-panel > section > div > div:nth-child(2) > div:last-child{display:flex!important;flex-direction:column!important;gap:0!important;max-width:1040px;margin:0 auto;width:100%;border-top:1px solid var(--x-line)}
+.x-steps .lift{display:grid!important;grid-template-columns:72px 110px minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:0 28px!important;
+  padding:30px 0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--x-line)!important;border-radius:0!important;box-shadow:none!important;transform:none!important;flex:none!important}
+.x-steps .lift > span:first-child{position:relative!important;top:auto!important;left:auto!important;width:64px!important;height:64px!important;border:0!important;transition:transform .5s var(--x-ease)}
+.x-steps .lift:hover > span:first-child{transform:rotate(-12deg) scale(1.06)}
+.x-steps .lift > span:nth-child(2){position:static!important;font-size:clamp(56px,5vw,80px)!important;color:rgba(255,255,255,.16)!important;line-height:.9!important}
+.x-steps .lift > strong{font-family:'Barlow Condensed',sans-serif!important;font-style:italic;font-weight:800!important;text-transform:uppercase;font-size:clamp(30px,2.8vw,44px)!important;line-height:.95!important;color:#fff!important}
+.x-steps .lift > span:last-child{font-size:17px!important;line-height:1.6!important;color:#C3C9DD!important}
+.x-steps .lift:hover > strong{color:var(--x-gold)!important}
+.x-steps .lift:hover > span:nth-child(2){color:var(--x-gold)!important}
+.x-steps > .x-panel > section > div > div.reveal:last-child{max-width:1040px;margin:0 auto;width:100%;box-sizing:border-box;border-radius:var(--x-r-md)!important}
+@media (max-width:760px){
+  .x-steps > .x-panel > section{border-radius:36px}
+  .x-steps .lift{grid-template-columns:56px 1fr;gap:6px 18px!important;padding:24px 0!important}
+  .x-steps .lift > span:first-child{width:52px!important;height:52px!important;grid-row:span 2}
+  .x-steps .lift > span:nth-child(2){display:none}
+  .x-steps .lift > span:last-child{grid-column:2}
+}
+
+/* ---------- Centres + publications: two large open cards ---------- */
+.x-pair > .x-panel > section > svg{display:none}
+.x-pair > .x-panel > section > div > div{gap:24px!important}
+.x-pair .lift{border-radius:var(--x-r-lg)!important;padding:clamp(32px,4vw,56px)!important;min-height:520px;box-sizing:border-box}
+.x-pair .lift:hover{transform:translateY(-4px)}
+.x-pair .lift h3{font-size:clamp(44px,4.4vw,72px)!important;line-height:.9!important}
+.x-pair .lift a.nudge{padding-top:18px!important;padding-bottom:18px!important}
