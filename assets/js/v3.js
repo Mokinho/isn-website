@@ -116,13 +116,11 @@
   var lastY = window.scrollY, ticking = false;
   var heroText = document.querySelector('.x-hero-text');
   var drifters = [];
+  var duo = Array.prototype.slice.call(document.querySelectorAll('.x-duo-img[data-speed]'));
   function frame() {
     ticking = false;
     var y = window.scrollY;
-    if (nav && !doc.classList.contains('x-menu-open')) {
-      if (y > 240 && y > lastY + 4) nav.classList.add('x-hide');
-      else if (y < lastY - 4 || y < 240) nav.classList.remove('x-hide');
-    }
+    if (nav) nav.classList.toggle('x-scrolled', y > 40);
     lastY = y;
     if (reduce) return;
     if (heroText) {
@@ -131,6 +129,12 @@
       heroText.style.opacity = (1 - p * 0.9).toFixed(3);
     }
     var vh = window.innerHeight;
+    duo.forEach(function (fig) {
+      var r = fig.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var c = (r.top + r.height / 2 - vh / 2);
+      fig.firstElementChild.style.setProperty('--dy', (c * parseFloat(fig.getAttribute('data-speed'))).toFixed(1) + 'px');
+    });
     drifters.forEach(function (img) {
       if (!img._vis) return;
       var r = img.parentNode.getBoundingClientRect();
@@ -153,6 +157,8 @@
       onScroll();
     }, { rootMargin: '0px 0px -10% 0px' });
     imgs.forEach(function (img) { if (img.closest('.x-hero-media')) return; drifters.push(img); vis.observe(img); });
+    var duoIO = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (e.isIntersecting) { e.target.querySelectorAll('.x-duo-img').forEach(function (f) { f.classList.add('x-in'); }); duoIO.unobserve(e.target); } }); }, { threshold: 0.2 });
+    document.querySelectorAll('.x-duo').forEach(function (d) { duoIO.observe(d); });
 
     /* stagger siblings that reveal together */
     var groups = new Map();
@@ -164,7 +170,7 @@
       list.forEach(function (el, n) { el.style.transitionDelay = Math.min(n, 5) * 90 + 'ms'; el.addEventListener('transitionend', function () { el.style.transitionDelay = ''; }, { once: true }); });
     });
   } else {
-    document.querySelectorAll('.zoom').forEach(function (z) { z.classList.add('x-in'); });
+    document.querySelectorAll('.zoom, .x-duo-img').forEach(function (z) { z.classList.add('x-in'); });
   }
   frame();
 })();
