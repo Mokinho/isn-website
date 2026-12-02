@@ -351,3 +351,40 @@ main .x-bento{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto
 .x-pair .lift:hover{transform:translateY(-4px)}
 .x-pair .lift h3{font-size:clamp(44px,4.4vw,72px)!important;line-height:.9!important}
 .x-pair .lift a.nudge{padding-top:18px!important;padding-bottom:18px!important}
+
+/* ---------- Site-wide refinements: headings, cards, FAQs ---------- */
+main h2[style*="font-size: 72px"]{font-size:clamp(52px,6.2vw,100px)!important;line-height:.88!important}
+main .lift{border-radius:28px!important;transition:transform .6s var(--x-ease),box-shadow .6s var(--x-ease),border-color .4s ease!important}
+main .lift:hover{transform:translateY(-6px)}
+main .lift .zoom,main .lift > div:first-child:has(> img){border-radius:20px!important}
+.faqbtn{font-size:clamp(18px,1.7vw,22px)!important;padding-top:26px!important;padding-bottom:26px!important}
+.faqbtn > span:last-child{transition:transform .45s var(--x-ease),background .3s ease}
+.faqbtn[aria-expanded="true"] > span:last-child{transform:rotate(180deg)}
+[id^="faq-a-"]{animation:x-faq .5s var(--x-ease)}
+@keyframes x-faq{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- Platform & partner logos: rounded tiles that scroll, like a club's partner wall ---------- */
+.plat-track{gap:16px!important}
+.plat{min-width:240px!important;height:180px!important;padding:0 32px!important;border-radius:32px!important;background:var(--x-navy-2)!important;border:1px solid var(--x-line)!important}
+.plat:hover,.plat:focus-visible{border-color:var(--x-gold)!important;transform:translateY(-4px)}
+.plat img{height:84px!important}
+.plat .c{top:48px!important;height:84px!important}
+.ptrack{gap:16px!important;padding-right:16px!important}
+.ptn{display:flex;align-items:center;justify-content:center;width:220px;height:150px;border-radius:28px;background:var(--x-navy-2);border:1px solid var(--x-line);transition:border-color .3s ease,transform .4s var(--x-ease)}
+.ptn:hover{border-color:var(--x-gold);transform:translateY(-4px)}
+.ptn img{max-width:150px!important;height:56px!important}
+
+/* ---------- "Find what's right for you": audience list as editorial rows ---------- */
+[data-tab^="aud:"]{background:transparent!important;border:0!important;border-bottom:1px solid var(--x-line)!important;border-radius:0!important;min-height:88px!important;padding:0 8px!important;
+  font-family:'Barlow Condensed',sans-serif!important;font-style:italic!important;font-weight:800!important;font-size:clamp(24px,2.2vw,32px)!important;text-transform:uppercase;color:rgba(255,255,255,.55)!important;transition:color .3s ease,padding .45s var(--x-ease)!important}
+[data-tab^="aud:"]:hover{color:#fff!important;padding-left:16px!important}
+[data-tab^="aud:"][aria-selected="true"]{color:var(--x-gold)!important;padding-left:16px!important}
+[data-tab^="aud:"] span{font-family:inherit!important}
+[data-panel^="aud:"]{border-radius:var(--x-r-lg)!important;overflow:hidden}
+[data-panel^="aud:"]:not([hidden]){animation:x-faq .6s var(--x-ease)}
+@media (max-width:640px){
+  .plat{min-width:160px!important;height:120px!important;border-radius:24px!important}
+  .plat img,.plat .c{height:52px!important}.plat .c{top:34px!important}
+  .ptn{width:150px;height:100px;border-radius:22px}.ptn img{height:36px!important;max-width:110px!important}
+  [data-tab^="aud:"]{min-height:68px!important}
+}
