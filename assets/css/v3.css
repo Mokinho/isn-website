@@ -246,3 +246,34 @@ main > section[style*="padding: 96px 0"]{padding:clamp(88px,10vw,140px) 0!import
   .x-nav.x-hide{translate:0 0}
 }
 .x-hero-text > span.rise{text-shadow:0 1px 14px rgba(4,11,47,.8)}
+
+/* ---------- Sticky header: stays on screen, tightens once you scroll ---------- */
+.x-nav.x-scrolled{box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.x-nav.x-scrolled .x-nav-brand,.x-nav.x-scrolled .x-nav-actions{padding-top:8px;padding-bottom:8px}
+.x-nav-brand,.x-nav-actions{transition:padding .4s var(--x-ease)}
+
+/* ---------- Editorial duo: centred statement between two edge-bleeding photos ---------- */
+.x-band-open{overflow-x:clip;max-width:none!important;margin-left:0!important;margin-right:0!important}
+.x-band-open > .x-panel{border:0!important;background:none!important;overflow:visible!important}
+.x-band-open > .x-panel > section{background:transparent!important}
+.x-band-open > .x-panel > section > svg{display:none}
+.x-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,80px);
+  width:100vw;margin-left:calc(50% - 50vw);padding:clamp(40px,6vw,96px) 0}
+.x-duo-img{position:relative;margin:0;overflow:hidden;background:var(--x-navy-3)}
+.x-duo-img img{display:block;width:100%;height:100%;object-fit:cover;transform:translate3d(0,var(--dy,0px),0) scale(1.12);will-change:transform}
+.x-duo-l{align-self:end;height:clamp(300px,34vw,520px);border-radius:0 var(--x-r-md) var(--x-r-md) 0;margin-bottom:-12%}
+.x-duo-r{align-self:start;height:clamp(260px,28vw,440px);border-radius:var(--x-r-md) 0 0 var(--x-r-md);margin-top:-14%}
+.x-duo-l > span{z-index:2}
+.x-duo-text{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.x-duo-text .filltext{font-size:clamp(28px,2.6vw,42px)!important;line-height:1.26!important}
+.x-duo-text > div{justify-content:center}
+.x-js .x-duo-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--x-ease-io)}
+.x-js .x-duo-r{clip-path:inset(100% 0 0 0);transition-delay:.15s}
+.x-js .x-duo-img.x-in{clip-path:inset(0)}
+@media (max-width:980px){
+  .x-duo{grid-template-columns:1fr 1fr;gap:24px;padding:24px 0 48px}
+  .x-duo-text{grid-column:1/-1;grid-row:1;padding:0 24px;margin-bottom:24px}
+  .x-duo-l,.x-duo-r{margin:0;height:clamp(220px,52vw,380px)}
+  .x-duo-r{margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){.x-duo-img img{transform:none}.x-js .x-duo-img{clip-path:none}}
